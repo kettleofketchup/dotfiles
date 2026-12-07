@@ -1,0 +1,7 @@
+# Targets chezmoi deletes on apply.
+
+# Omarchy ships a full tmux config here. tmux loads it after ~/.tmux.conf, so it
+# replaces the tmux2k status bar and takes C-Space from herdr. tpm also reads
+# only this file when it exists, so the @plugin lines in ~/.tmux.conf are never
+# installed. The real config is ~/.tmux.conf (stowed); keep this path absent.
+.config/tmux/tmux.conf

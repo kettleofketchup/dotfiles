@@ -1,0 +1,7 @@
+# tpm, which ~/.tmux.conf runs last to load the tmux2k status bar and the other
+# plugins. Install those after the first clone with
+#   ~/.config/tmux/plugins/tpm/bin/install_plugins
+[".config/tmux/plugins/tpm"]
+    type = "git-repo"
+    url = "https://github.com/tmux-plugins/tpm"
+    refreshPeriod = "168h"
