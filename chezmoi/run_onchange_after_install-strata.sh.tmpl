@@ -1,0 +1,9 @@
+{{ if and (eq .role "homepc") (lookPath "omarchy-pkg-add") -}}
+#!/usr/bin/env bash
+# Strata is the file manager on homepc. It ships in omarchy's pacman repo, so
+# omarchy-pkg-add installs it (asking for sudo only when it is missing).
+# The Super+Shift+F bindings live in ~/.config/hypr/bindings.lua.
+set -eu
+omarchy-pkg-add strata
+xdg-mime default io.github.lgse.Strata.desktop inode/directory x-scheme-handler/trash
+{{ end -}}

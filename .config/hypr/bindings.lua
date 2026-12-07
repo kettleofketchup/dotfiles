@@ -42,3 +42,11 @@ hl.unbind("SUPER + TAB")
 hl.unbind("SUPER + SHIFT + TAB")
 o.bind("SUPER + TAB", "Focus on next monitor", hl.dsp.focus({ monitor = "+1" }))
 o.bind("SUPER + SHIFT + TAB", "Focus on previous monitor", hl.dsp.focus({ monitor = "-1" }))
+
+-- Strata replaces Nautilus as the file manager. chezmoi installs it on homepc
+-- (chezmoi/run_onchange_after_install-strata.sh.tmpl); machines without it keep
+-- Omarchy's Nautilus bindings.
+if not o.cmd_missing("strata") then
+  o.rebind("SUPER + SHIFT + F", "File manager", { launch = "strata" })
+  o.rebind("SUPER + ALT + SHIFT + F", "File manager (cwd)", o.launch('strata "$(omarchy-cmd-terminal-cwd)"'))
+end
