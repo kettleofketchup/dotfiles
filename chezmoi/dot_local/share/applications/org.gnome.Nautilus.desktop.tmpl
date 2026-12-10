@@ -1,0 +1,10 @@
+{{- /* Hides Files (Nautilus) from the app launcher on homepc, where Strata is
+       the file manager. This is the system entry with NoDisplay=true added,
+       regenerated from the installed file on every apply so it follows
+       Nautilus updates. It must stay a real file: the Omarchy launcher's
+       scanner (find -type f) skips symlinks. Renders empty elsewhere, and
+       chezmoi writes nothing for an empty template. */ -}}
+{{- $system := "/usr/share/applications/org.gnome.Nautilus.desktop" -}}
+{{- if and (eq .role "homepc") (stat $system) -}}
+{{ output "sed" "/^NoDisplay=/d; 0,/^\\[Desktop Entry\\]$/s//[Desktop Entry]\\nNoDisplay=true/" $system }}
+{{- end -}}
